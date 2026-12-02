@@ -1,3 +1,4 @@
+/* eslint-disable no-constant-condition */
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 
@@ -14,9 +15,7 @@ const inter = Inter({ subsets: ['latin'] });
 // 动态生成 metadata，支持配置更新后的标题变化
 export async function generateMetadata(): Promise<Metadata> {
   let siteName = process.env.SITE_NAME || 'MoonTV';
-  if (
-    true
-  ) {
+  if (true) {
     const config = await getConfig();
     siteName = config.SiteConfig.SiteName;
   }
@@ -45,9 +44,7 @@ export default async function RootLayout({
   let enableRegister = process.env.NEXT_PUBLIC_ENABLE_REGISTER === 'true';
   let imageProxy = process.env.NEXT_PUBLIC_IMAGE_PROXY || '';
   let doubanProxy = process.env.NEXT_PUBLIC_DOUBAN_PROXY || '';
-  if (
-    true
-  ) {
+  if (true) {
     const config = await getConfig();
     siteName = config.SiteConfig.SiteName;
     announcement = config.SiteConfig.Announcement;

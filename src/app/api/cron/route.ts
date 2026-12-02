@@ -1,8 +1,8 @@
-/* eslint-disable no-console */
+/* eslint-disable no-console, no-constant-condition */
 
 import { NextRequest, NextResponse } from 'next/server';
 
-import { db } from '@/lib/db';
+import { db, getStorage } from '@/lib/db';
 import { fetchVideoDetail } from '@/lib/fetchVideoDetail';
 import { SearchResult } from '@/lib/types';
 
@@ -36,17 +36,16 @@ export async function GET(request: NextRequest) {
 }
 
 async function refreshRecordAndFavorites() {
-  if (
-    true
-  ) {
+  if (!getStorage()) {
     console.log('跳过刷新：当前使用 localstorage 存储模式');
     return;
   }
 
   try {
     const users = await db.getAllUsers();
-    if (process.env.USERNAME && !users.includes(process.env.USERNAME)) {
-      users.push(process.env.USERNAME);
+    const cronUsername = process.env.USERNAME || '';
+    if (cronUsername && !users.includes(cronUsername)) {
+      users.push(cronUsername);
     }
     // 函数级缓存：key 为 `${source}+${id}`，值为 Promise<VideoDetail | null>
     const detailCache = new Map<string, Promise<SearchResult | null>>();

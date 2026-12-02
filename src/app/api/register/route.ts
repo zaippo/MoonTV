@@ -7,7 +7,8 @@ import { db } from '@/lib/db';
 export const runtime = 'edge';
 
 // 读取存储类型环境变量，默认 localstorage
-const STORAGE_TYPE = 'localstorage' as const;
+const STORAGE_TYPE: 'localstorage' | 'redis' | 'd1' | 'upstash' =
+  'localstorage';
 
 // 生成签名
 async function generateSignature(

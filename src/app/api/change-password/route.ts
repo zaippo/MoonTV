@@ -9,7 +9,8 @@ import { IStorage } from '@/lib/types';
 export const runtime = 'edge';
 
 export async function POST(request: NextRequest) {
-  const storageType = 'localstorage' as const;
+  const storageType: 'localstorage' | 'redis' | 'd1' | 'upstash' =
+    'localstorage';
 
   // 不支持 localstorage 模式
   if (storageType === 'localstorage') {

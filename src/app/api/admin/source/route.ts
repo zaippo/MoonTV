@@ -17,7 +17,8 @@ interface BaseBody {
 }
 
 export async function POST(request: NextRequest) {
-  const storageType = 'localstorage' as const;
+  const storageType: 'localstorage' | 'redis' | 'd1' | 'upstash' =
+    'localstorage';
   if (storageType === 'localstorage') {
     return NextResponse.json(
       {

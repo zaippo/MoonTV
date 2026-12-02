@@ -62,7 +62,8 @@ async function initConfig() {
     // 默认使用编译时生成的配置
     fileConfig = runtimeConfig as unknown as ConfigFileStruct;
   }
-  const storageType = 'localstorage' as const;
+  const storageType: 'localstorage' | 'redis' | 'd1' | 'upstash' =
+    'localstorage';
   if (storageType !== 'localstorage') {
     // 数据库存储，读取并补全管理员配置
     const storage = getStorage();
@@ -217,7 +218,8 @@ async function initConfig() {
 }
 
 export async function getConfig(): Promise<AdminConfig> {
-  const storageType = 'localstorage' as const;
+  const storageType: 'localstorage' | 'redis' | 'd1' | 'upstash' =
+    'localstorage';
   if (process.env.DOCKER_ENV === 'true' || storageType === 'localstorage') {
     await initConfig();
     return cachedConfig;

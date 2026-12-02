@@ -12,7 +12,8 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const storageType = 'localstorage' as const;
+  const storageType: 'localstorage' | 'redis' | 'd1' | 'upstash' =
+    'localstorage';
 
   if (!process.env.PASSWORD) {
     // 如果没有设置密码，重定向到警告页面

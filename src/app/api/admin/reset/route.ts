@@ -8,7 +8,8 @@ import { resetConfig } from '@/lib/config';
 export const runtime = 'edge';
 
 export async function GET(request: NextRequest) {
-  const storageType = 'localstorage' as const;
+  const storageType: 'localstorage' | 'redis' | 'd1' | 'upstash' =
+    'localstorage';
   if (storageType === 'localstorage') {
     return NextResponse.json(
       {

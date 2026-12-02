@@ -67,7 +67,8 @@ const CACHE_VERSION = '1.0.0';
 const CACHE_EXPIRE_TIME = 60 * 60 * 1000; // 一小时缓存过期
 
 // ---- 环境变量 ----
-const STORAGE_TYPE = 'localstorage' as const;
+const STORAGE_TYPE: 'localstorage' | 'redis' | 'd1' | 'upstash' =
+  'localstorage';
 
 // ---------------- 搜索历史相关常量 ----------------
 // 搜索历史最大保存条数

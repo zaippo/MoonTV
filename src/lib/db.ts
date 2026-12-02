@@ -7,7 +7,8 @@ import { Favorite, IStorage, PlayRecord, SkipConfig } from './types';
 import { UpstashRedisStorage } from './upstash.db';
 
 // storage type 常量: 'localstorage' | 'redis' | 'd1' | 'upstash'，默认 'localstorage'
-const STORAGE_TYPE = 'localstorage' as const;
+const STORAGE_TYPE: 'localstorage' | 'redis' | 'd1' | 'upstash' =
+  'localstorage';
 
 // 创建存储实例
 function createStorage(): IStorage {

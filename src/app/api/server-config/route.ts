@@ -1,8 +1,11 @@
 export const runtime = 'edge';
 
 export async function GET() {
-  return Response.json({
-    SiteName: process.env.SITE_NAME || 'MoonTV',
-    StorageType: 'localstorage',
-  });
+  return new Response(
+    JSON.stringify({
+      SiteName: process.env.SITE_NAME || 'MoonTV',
+      StorageType: 'localstorage',
+    }),
+    { headers: { 'Content-Type': 'application/json' } }
+  );
 }
